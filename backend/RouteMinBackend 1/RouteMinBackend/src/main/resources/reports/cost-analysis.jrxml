@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="cost_analysis_report"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              isSummaryWithPageHeaderAndFooter="true"
+              whenNoDataType="AllSectionsNoDetail">
+
+    <!-- ===================================================== -->
+    <!-- PARAMETERS -->
+    <!-- ===================================================== -->
+    <parameter name="COMPANY_NAME" class="java.lang.String"/>
+    <parameter name="REPORT_TITLE" class="java.lang.String"/>
+    <parameter name="RUN_ID" class="java.lang.Long"/>
+    <parameter name="GENERATED_DATE" class="java.lang.String"/>
+
+    <parameter name="TOTAL_SUPPLY" class="java.lang.Object"/>
+    <parameter name="TOTAL_DEMAND" class="java.lang.Object"/>
+    <parameter name="TOTAL_ALLOCATION" class="java.lang.Object"/>
+    <parameter name="TOTAL_COST" class="java.lang.Object"/>
+    <parameter name="TOTAL_DISTANCE" class="java.lang.Object"/>
+    <parameter name="TOTAL_TIME" class="java.lang.Object"/>
+    <parameter name="RUN_NAME" class="java.lang.String"/>
+    <parameter name="ALGORITHM" class="java.lang.String"/>
+    <parameter name="STATUS" class="java.lang.String"/>
+
+    <parameter name="BASELINE_COST" class="java.lang.Object"/>
+    <parameter name="OPTIMIZED_COST" class="java.lang.Object"/>
+    <parameter name="LOGO_PATH" class="java.lang.Object"/>
+
+    <!-- ===================================================== -->
+    <!-- FIELDS -->
+    <!-- ===================================================== -->
+    <field name="factorySnapshot" class="com.routemin.RouteMinBackend.entity.OptimizationFactorySnapshot"/>
+    <field name="warehouseSnapshot" class="com.routemin.RouteMinBackend.entity.OptimizationWarehouseSnapshot"/>
+    <field name="allocatedQuantity" class="java.math.BigDecimal"/>
+    <field name="costPerUnit" class="java.math.BigDecimal"/>
+    <field name="allocationCost" class="java.math.BigDecimal"/>
+    <field name="distanceKm" class="java.math.BigDecimal"/>
+    <field name="estimatedTimeHours" class="java.math.BigDecimal"/>
+
+    <!-- ===================================================== -->
+    <!-- TITLE -->
+    <!-- ===================================================== -->
+    <title>
+        <band height="80">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="4" backcolor="#1A365D" forecolor="#1A365D"/>
+            </rectangle>
+            
+            <staticText>
+                <reportElement x="0" y="15" width="555" height="26" forecolor="#1A365D"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="20" isBold="true"/>
+                </textElement>
+                <text><![CDATA[RouteMin Logistics]]></text>
+            </staticText>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="42" width="555" height="22" forecolor="#4A5568"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="13" isBold="false"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{REPORT_TITLE}]]></textFieldExpression>
+            </textField>
+            
+            <line>
+                <reportElement x="0" y="72" width="555" height="1" forecolor="#E2E8F0"/>
+            </line>
+        </band>
+    </title>
+
+    <!-- ===================================================== -->
+    <!-- PAGE HEADER -->
+    <!-- ===================================================== -->
+    <pageHeader>
+        <band height="40">
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="10" width="270" height="20" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["RUN ID : " + ($P{RUN_ID} != null ? $P{RUN_ID} : "N/A")]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="280" y="10" width="275" height="20" forecolor="#718096"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Generated : " + ($P{GENERATED_DATE} != null ? $P{GENERATED_DATE} : "")]]></textFieldExpression>
+            </textField>
+            
+            <line>
+                <reportElement x="0" y="35" width="555" height="1" forecolor="#CBD5E0"/>
+            </line>
+        </band>
+    </pageHeader>
+
+    <!-- ===================================================== -->
+    <!-- COLUMN HEADER -->
+    <!-- ===================================================== -->
+    <columnHeader>
+        <band height="26">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="26" backcolor="#1A365D" forecolor="#1A365D"/>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="8" y="0" width="117" height="26" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Factory]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="130" y="0" width="120" height="26" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Warehouse]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="255" y="0" width="60" height="26" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Qty]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="320" y="0" width="70" height="26" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Unit Cost]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="395" y="0" width="75" height="26" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Route Cost]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="475" y="0" width="72" height="26" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Distance]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- ===================================================== -->
+    <!-- DETAIL -->
+    <!-- ===================================================== -->
+    <detail>
+        <band height="24">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="24" backcolor="#F7FAFC" forecolor="#F7FAFC">
+                    <printWhenExpression><![CDATA[new Boolean($V{REPORT_COUNT}.intValue() % 2 == 0)]]></printWhenExpression>
+                </reportElement>
+            </rectangle>
+
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="8" y="2" width="117" height="20" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{factorySnapshot}.getFactory().getFactoryName()]]></textFieldExpression>
+            </textField>
+
+            <textField isStretchWithOverflow="true" isBlankWhenNull="true">
+                <reportElement x="130" y="2" width="120" height="20" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{warehouseSnapshot}.getWarehouse().getWarehouseName()]]></textFieldExpression>
+            </textField>
+
+            <textField pattern="#,##0.00" isBlankWhenNull="true">
+                <reportElement x="255" y="2" width="60" height="20" forecolor="#2D3748"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{allocatedQuantity}]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="320" y="2" width="70" height="20" forecolor="#2D3748"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{costPerUnit} != null ? "Rs. " + new java.text.DecimalFormat("#,##0.00").format($F{costPerUnit}) : "-"]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="395" y="2" width="75" height="20" forecolor="#2D3748"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{allocationCost} != null ? "Rs. " + new java.text.DecimalFormat("#,##0.00").format($F{allocationCost}) : "-"]]></textFieldExpression>
+            </textField>
+
+            <textField pattern="#,##0.00 KM" isBlankWhenNull="true">
+                <reportElement x="475" y="2" width="72" height="20" forecolor="#2D3748"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{distanceKm}]]></textFieldExpression>
+            </textField>
+
+            <line>
+                <reportElement x="0" y="23" width="555" height="1" forecolor="#EDF2F7"/>
+            </line>
+        </band>
+    </detail>
+
+    <!-- ===================================================== -->
+    <!-- ===================================================== -->
+    <!-- PAGE FOOTER -->
+    <!-- ===================================================== -->
+    <pageFooter>
+        <band height="120">
+            <line>
+                <reportElement x="0" y="0" width="555" height="1" forecolor="#CBD5E0"/>
+            </line>
+
+            <image scaleImage="RetainShape" hAlign="Left" vAlign="Middle" onErrorType="Blank">
+                <reportElement x="5" y="10" width="70" height="70"/>
+                <imageExpression><![CDATA[this.getClass().getResourceAsStream("/images/orchasp_logo.png")]]></imageExpression>
+            </image>
+
+            <staticText>
+                <reportElement x="85" y="8" width="250" height="15" forecolor="#1A202C"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[RouteMin Logistics]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="85" y="23" width="250" height="14" forecolor="#1E40AF"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Powered by Orchasp Limited]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="85" y="37" width="250" height="12" forecolor="#4A5568"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="8"/>
+                </textElement>
+                <text><![CDATA[CIN: L72200TG1994PLC017485]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="85" y="49" width="400" height="12" forecolor="#4A5568"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="8"/>
+                </textElement>
+                <text><![CDATA[19 & 20, Moti Valley, Trimulgherry, Secunderabad – 500 015, Telangana, INDIA]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="85" y="61" width="300" height="12" forecolor="#4A5568"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="8"/>
+                </textElement>
+                <text><![CDATA[Email: info@orchasp.com | Tel: +91-40-4776 6123 / 124]]></text>
+            </staticText>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="350" y="61" width="205" height="12" forecolor="#4A5568"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA["RouteMin Report | " + ($P{GENERATED_DATE} != null ? $P{GENERATED_DATE} : "")]]></textFieldExpression>
+            </textField>
+
+            <line>
+                <reportElement x="0" y="85" width="555" height="1" forecolor="#E2E8F0"/>
+            </line>
+
+            <textField pattern="dd-MM-yyyy HH:mm:ss">
+                <reportElement x="0" y="92" width="200" height="15" forecolor="#718096"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Printed On: " + new java.text.SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="200" y="92" width="200" height="15" forecolor="#718096"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="8"/>
+                </textElement>
+                <text><![CDATA[Confidential – For Internal Use Only]]></text>
+            </staticText>
+
+            <!-- Current Page Number (Evaluates instantly per page) -->
+            <textField>
+                <reportElement x="430" y="92" width="80" height="15" forecolor="#718096"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER} + " of "]]></textFieldExpression>
+            </textField>
+
+            <!-- Total Pages Number (Evaluates at Report end) -->
+            <textField evaluationTime="Report">
+                <reportElement x="510" y="92" width="45" height="15" forecolor="#718096"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <!-- ===================================================== -->
+    <!-- SUMMARY -->
+    <!-- ===================================================== -->
+    <summary>
+        <band height="220">
+            <staticText>
+                <reportElement x="0" y="15" width="555" height="22" forecolor="#1A365D"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Optimization Summary & Key Metrics]]></text>
+            </staticText>
+            
+            <line>
+                <reportElement x="0" y="38" width="555" height="1" forecolor="#CBD5E0"/>
+            </line>
+
+            <rectangle>
+                <reportElement x="0" y="48" width="555" height="130" backcolor="#F7FAFC" forecolor="#E2E8F0"/>
+            </rectangle>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="15" y="58" width="250" height="18" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Total Supply : " + ($P{TOTAL_SUPPLY} != null ? $P{TOTAL_SUPPLY} : "-")]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="290" y="58" width="250" height="18" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Total Demand : " + ($P{TOTAL_DEMAND} != null ? $P{TOTAL_DEMAND} : "-")]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="15" y="80" width="250" height="18" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Total Allocation : " + ($P{TOTAL_ALLOCATION} != null ? $P{TOTAL_ALLOCATION} : "-")]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="290" y="80" width="250" height="18" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Total Cost : " + ($P{TOTAL_COST} != null ? "Rs. " + new java.text.DecimalFormat("#,##0.00").format(new Double($P{TOTAL_COST}.toString())) : "-")]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="15" y="102" width="250" height="18" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Total Distance : " + ($P{TOTAL_DISTANCE} != null ? $P{TOTAL_DISTANCE} + " KM" : "-")]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="290" y="102" width="250" height="18" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Estimated Time : " + ($P{TOTAL_TIME} != null ? $P{TOTAL_TIME} + " hrs" : "-")]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="15" y="124" width="250" height="18" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Algorithm : " + ($P{ALGORITHM} != null ? $P{ALGORITHM} : "-")]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="290" y="124" width="250" height="18" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Run Name : " + ($P{RUN_NAME} != null ? $P{RUN_NAME} : "-")]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="15" y="146" width="250" height="18" forecolor="#2D3748"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Status : " + ($P{STATUS} != null ? $P{STATUS} : "-")]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="0" y="190" width="555" height="18" forecolor="#A0AEC0"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isItalic="true"/>
+                </textElement>
+                <text><![CDATA[Generated by RouteMin Logistics Optimization System]]></text>
+            </staticText>
+        </band>
+    </summary>
+
+</jasperReport>

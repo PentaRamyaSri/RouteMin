@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "RouteMin Backend API",
+    "description": "Imported API endpoints for RouteMin Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const token = pm.variables.get('authToken');",
+          "if (token) {",
+          "  pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + token });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {"name": "Register User", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"}, "url": {"raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"]}}},
+        {"name": "Login User", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"}, "url": {"raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"]}, "auth": {"type": "noauth"}}, "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["const responseJson = pm.response.json();", "if (responseJson && responseJson.token) {", "  pm.collectionVariables.set('authToken', responseJson.token);", "  pm.variables.set('authToken', responseJson.token);", "}"]}}]},
+        {"name": "Forgot Password", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"email\": \"john@example.com\"\n}"}, "url": {"raw": "{{baseUrl}}/auth/forgot-password", "host": ["{{baseUrl}}"], "path": ["auth", "forgot-password"]}}},
+        {"name": "Verify OTP", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"email\": \"john@example.com\",\n  \"otp\": \"123456\"\n}"}, "url": {"raw": "{{baseUrl}}/auth/verify-otp", "host": ["{{baseUrl}}"], "path": ["auth", "verify-otp"]}}},
+        {"name": "Reset Password", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"email\": \"john@example.com\",\n  \"newPassword\": \"newpassword123\"\n}"}, "url": {"raw": "{{baseUrl}}/auth/reset-password", "host": ["{{baseUrl}}"], "path": ["auth", "reset-password"]}}},
+        {"name": "Get All Users", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/auth/users", "host": ["{{baseUrl}}"], "path": ["auth", "users"]}}},
+        {"name": "Get User By ID", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/auth/users/1", "host": ["{{baseUrl}}"], "path": ["auth", "users", "1"]}}},
+        {"name": "Update User", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"John Updated\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"}, "url": {"raw": "{{baseUrl}}/auth/users/1", "host": ["{{baseUrl}}"], "path": ["auth", "users", "1"]}}},
+        {"name": "Delete User", "request": {"method": "DELETE", "url": {"raw": "{{baseUrl}}/auth/users/1", "host": ["{{baseUrl}}"], "path": ["auth", "users", "1"]}}}
+      ]
+    },
+    {
+      "name": "Factories",
+      "item": [
+        {"name": "Create Factory", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"Factory A\"\n}"}, "url": {"raw": "{{baseUrl}}/factories", "host": ["{{baseUrl}}"], "path": ["factories"]}}},
+        {"name": "Get All Factories", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/factories", "host": ["{{baseUrl}}"], "path": ["factories"]}}},
+        {"name": "Get My Factories", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/factories/my", "host": ["{{baseUrl}}"], "path": ["factories", "my"]}}},
+        {"name": "Get Factory By ID", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/factories/1", "host": ["{{baseUrl}}"], "path": ["factories", "1"]}}},
+        {"name": "Update Factory", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"Factory A Updated\"\n}"}, "url": {"raw": "{{baseUrl}}/factories/1", "host": ["{{baseUrl}}"], "path": ["factories", "1"]}}},
+        {"name": "Delete Factory", "request": {"method": "DELETE", "url": {"raw": "{{baseUrl}}/factories/1", "host": ["{{baseUrl}}"], "path": ["factories", "1"]}}}
+      ]
+    },
+    {
+      "name": "Warehouses",
+      "item": [
+        {"name": "Create Warehouse", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"Warehouse A\"\n}"}, "url": {"raw": "{{baseUrl}}/warehouses", "host": ["{{baseUrl}}"], "path": ["warehouses"]}}},
+        {"name": "Get All Warehouses", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/warehouses", "host": ["{{baseUrl}}"], "path": ["warehouses"]}}},
+        {"name": "Get Warehouse By ID", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/warehouses/1", "host": ["{{baseUrl}}"], "path": ["warehouses", "1"]}}},
+        {"name": "Get My Warehouses", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/warehouses/my", "host": ["{{baseUrl}}"], "path": ["warehouses", "my"]}}},
+        {"name": "Update Warehouse", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"Warehouse A Updated\"\n}"}, "url": {"raw": "{{baseUrl}}/warehouses/1", "host": ["{{baseUrl}}"], "path": ["warehouses", "1"]}}},
+        {"name": "Delete Warehouse", "request": {"method": "DELETE", "url": {"raw": "{{baseUrl}}/warehouses/1", "host": ["{{baseUrl}}"], "path": ["warehouses", "1"]}}}
+      ]
+    },
+    {
+      "name": "Audit Logs",
+      "item": [
+        {"name": "Get Audit Log By ID", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/auditlogs/1", "host": ["{{baseUrl}}"], "path": ["auditlogs", "1"]}}},
+        {"name": "Get Audit Logs By User ID", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/auditlogs/user/1", "host": ["{{baseUrl}}"], "path": ["auditlogs", "user", "1"]}}},
+        {"name": "Get Audit Logs By Action Type", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/auditlogs/action/CREATE", "host": ["{{baseUrl}}"], "path": ["auditlogs", "action", "CREATE"]}}},
+        {"name": "Get Audit Logs By Entity Name", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/auditlogs/entity/Factory", "host": ["{{baseUrl}}"], "path": ["auditlogs", "entity", "Factory"]}}}
+      ]
+    },
+    {
+      "name": "Import History",
+      "item": [
+        {"name": "Create Import History", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{}"}, "url": {"raw": "{{baseUrl}}/api/import-history", "host": ["{{baseUrl}}"], "path": ["api", "import-history"]}}},
+        {"name": "Get All Import History", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/import-history", "host": ["{{baseUrl}}"], "path": ["api", "import-history"]}}},
+        {"name": "Get Import History By ID", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/import-history/1", "host": ["{{baseUrl}}"], "path": ["api", "import-history", "1"]}}},
+        {"name": "Delete Import History", "request": {"method": "DELETE", "url": {"raw": "{{baseUrl}}/api/import-history/1", "host": ["{{baseUrl}}"], "path": ["api", "import-history", "1"]}}}
+      ]
+    },
+    {
+      "name": "Optimization",
+      "item": [
+        {"name": "Generate Optimization", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{}"}, "url": {"raw": "{{baseUrl}}/optimization/generate", "host": ["{{baseUrl}}"], "path": ["optimization", "generate"]}}},
+        {"name": "Get All Optimizations", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/optimization", "host": ["{{baseUrl}}"], "path": ["optimization"]}}},
+        {"name": "Get Optimization Details", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/optimization/1", "host": ["{{baseUrl}}"], "path": ["optimization", "1"]}}},
+        {"name": "Delete Optimization", "request": {"method": "DELETE", "url": {"raw": "{{baseUrl}}/optimization/1", "host": ["{{baseUrl}}"], "path": ["optimization", "1"]}}},
+        {"name": "Get Optimization Matrix", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/optimization/1/matrix", "host": ["{{baseUrl}}"], "path": ["optimization", "1", "matrix"]}}}
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {"name": "Generate Report", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"optimizationRunId\": 1\n}"}, "url": {"raw": "{{baseUrl}}/reports/generate", "host": ["{{baseUrl}}"], "path": ["reports", "generate"]}}},
+        {"name": "Get All Reports", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/reports", "host": ["{{baseUrl}}"], "path": ["reports"]}}},
+        {"name": "Get Reports By Run", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/reports/run/1", "host": ["{{baseUrl}}"], "path": ["reports", "run", "1"]}}},
+        {"name": "Download Report By Run", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/reports/download/run/1", "host": ["{{baseUrl}}"], "path": ["reports", "download", "run", "1"]}}},
+        {"name": "Delete Report By Run", "request": {"method": "DELETE", "url": {"raw": "{{baseUrl}}/reports/run/1", "host": ["{{baseUrl}}"], "path": ["reports", "run", "1"]}}}
+      ]
+    }
+  ]
+}
